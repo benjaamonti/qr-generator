@@ -20,6 +20,7 @@ css/estilos.css     Estilos
 js/qr-core.js       Arma el contenido de cada tipo y dibuja el QR (PNG y SVG)
 js/app.js           Interfaz
 vendor/qrcode.js    qrcode-generator 2.0.4 de Kazuhiko Arase (licencia MIT)
+favicon.svg         Ícono
 CNAME               Dominio propio para GitHub Pages
 ```
 
@@ -35,5 +36,6 @@ y entrá a http://localhost:8000.
 
 ## Publicación
 
-El sitio se sirve con GitHub Pages desde la rama `main`, carpeta raíz. El
-archivo `CNAME` le indica a GitHub Pages el dominio `qr.bereit.com.ar`.
+El sitio se publica en GitHub Pages con GitHub Actions: el workflow
+`.github/workflows/pages.yml` lo publica en cada push a `main`. El dominio
+`qr.bereit.com.ar` se configura en Settings > Pages, en Custom domain.
