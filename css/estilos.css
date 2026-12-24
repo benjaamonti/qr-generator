@@ -111,6 +111,7 @@ body {
 
 /* Campos */
 .formulario { display: grid; gap: 12px; }
+.formulario[hidden] { display: none; }
 
 .fila {
   display: grid;
