@@ -46,6 +46,7 @@ Además:
 ├── js/qr-core.js            Arma el contenido de cada tipo y dibuja el QR (PNG y SVG)
 ├── js/app.js                Interfaz
 ├── vendor/qrcode.js         qrcode-generator 2.0.4
+├── favicon.svg              Ícono
 ├── CNAME                    Dominio propio
 └── .github/workflows/
     └── pages.yml            Publicación en GitHub Pages
