@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de códigos QR gratis | qr.bereit.com.ar</title>
+  <meta name="description" content="Creá códigos QR gratis para links, texto, redes WiFi y tarjetas de contacto. Elegí colores y tamaño, y descargalos en PNG o SVG. Todo se genera en tu navegador.">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="canonical" href="https://qr.bereit.com.ar/">
+  <meta property="og:title" content="Generador de códigos QR">
+  <meta property="og:description" content="Creá códigos QR para links, texto, WiFi y contactos. Descarga en PNG y SVG.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qr.bereit.com.ar/">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Generador de códigos QR</h1>
+      <p class="bajada">Links, texto, WiFi y contactos. Gratis, sin registrarte y sin que tus datos salgan de tu navegador.</p>
+    </div>
+  </header>
+
+  <main class="contenedor grilla">
+    <section class="panel" aria-labelledby="titulo-contenido">
+      <h2 id="titulo-contenido" class="titulo-panel">1. ¿Qué querés compartir?</h2>
+
+      <div class="pestanas" role="tablist" aria-label="Tipo de código QR">
+        <button type="button" role="tab" class="pestana" id="tab-url" aria-controls="form-url" aria-selected="true" data-tipo="url">Link</button>
+        <button type="button" role="tab" class="pestana" id="tab-texto" aria-controls="form-texto" aria-selected="false" tabindex="-1" data-tipo="texto">Texto</button>
+        <button type="button" role="tab" class="pestana" id="tab-wifi" aria-controls="form-wifi" aria-selected="false" tabindex="-1" data-tipo="wifi">WiFi</button>
+        <button type="button" role="tab" class="pestana" id="tab-vcard" aria-controls="form-vcard" aria-selected="false" tabindex="-1" data-tipo="vcard">Contacto</button>
+      </div>
+
+      <form id="form-url" class="formulario" role="tabpanel" aria-labelledby="tab-url" data-tipo="url" autocomplete="off">
+        <label class="campo">
+          <span>Dirección web</span>
+          <input type="text" name="url" inputmode="url" placeholder="https://www.ejemplo.com" value="https://qr.bereit.com.ar" spellcheck="false" autocapitalize="off">
+        </label>
+        <p class="ayuda">Si no ponés «https://», se agrega solo.</p>
+      </form>
+
+      <form id="form-texto" class="formulario" role="tabpanel" aria-labelledby="tab-texto" data-tipo="texto" hidden>
+        <label class="campo">
+          <span>Texto</span>
+          <textarea name="texto" rows="5" placeholder="Escribí lo que quieras"></textarea>
+        </label>
+        <p class="ayuda"><span id="contador-texto">0</span> caracteres. Mientras más largo, más denso el código.</p>
+      </form>
+
+      <form id="form-wifi" class="formulario" role="tabpanel" aria-labelledby="tab-wifi" data-tipo="wifi" autocomplete="off" hidden>
+        <label class="campo">
+          <span>Nombre de la red (SSID)</span>
+          <input type="text" name="ssid" placeholder="MiCasa" spellcheck="false" autocapitalize="off">
+        </label>
+        <label class="campo">
+          <span>Seguridad</span>
+          <select name="cifrado">
+            <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Sin contraseña</option>
+          </select>
+        </label>
+        <label class="campo" id="campo-clave">
+          <span>Contraseña</span>
+          <span class="con-boton">
+            <input type="password" name="clave" spellcheck="false" autocapitalize="off">
+            <button type="button" class="boton-chico" id="ver-clave" aria-pressed="false">Mostrar</button>
+          </span>
+        </label>
+        <label class="casilla">
+          <input type="checkbox" name="oculta">
+          <span>Es una red oculta</span>
+        </label>
+        <p class="ayuda">Al escanearlo, el celular se conecta a la red sin escribir la contraseña.</p>
+      </form>
+
+      <form id="form-vcard" class="formulario" role="tabpanel" aria-labelledby="tab-vcard" data-tipo="vcard" hidden>
+        <div class="fila">
+          <label class="campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name"></label>
+          <label class="campo"><span>Apellido</span><input type="text" name="apellido" autocomplete="family-name"></label>
+        </div>
+        <div class="fila">
+          <label class="campo"><span>Celular</span><input type="tel" name="celular" autocomplete="tel" placeholder="+54 9 11 1234-5678"></label>
+          <label class="campo"><span>Teléfono fijo</span><input type="tel" name="telefono"></label>
+        </div>
+        <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off"></label>
+        <div class="fila">
+          <label class="campo"><span>Empresa</span><input type="text" name="empresa" autocomplete="organization"></label>
+          <label class="campo"><span>Cargo</span><input type="text" name="cargo" autocomplete="organization-title"></label>
+        </div>
+        <label class="campo"><span>Sitio web</span><input type="text" name="web" inputmode="url" spellcheck="false" autocapitalize="off"></label>
+        <label class="campo"><span>Dirección</span><input type="text" name="direccion" autocomplete="street-address"></label>
+        <div class="fila">
+          <label class="campo"><span>Ciudad</span><input type="text" name="ciudad" autocomplete="address-level2"></label>
+          <label class="campo"><span>País</span><input type="text" name="pais" autocomplete="country-name"></label>
+        </div>
+        <label class="campo"><span>Nota</span><input type="text" name="nota"></label>
+        <p class="ayuda">Al escanearlo, el celular ofrece guardar el contacto.</p>
+      </form>
+
+      <h2 class="titulo-panel">2. Diseño</h2>
+      <form id="form-diseno" class="formulario" autocomplete="off">
+        <div class="fila">
+          <label class="campo color">
+            <span>Color del código</span>
+            <span class="con-color">
+              <input type="color" name="frente" value="#000000" aria-label="Elegir color del código">
+              <input type="text" name="frenteTexto" value="#000000" maxlength="7" spellcheck="false" aria-label="Color del código en hexadecimal">
+            </span>
+          </label>
+          <label class="campo color">
+            <span>Color de fondo</span>
+            <span class="con-color">
+              <input type="color" name="fondo" value="#ffffff" aria-label="Elegir color de fondo">
+              <input type="text" name="fondoTexto" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Color de fondo en hexadecimal">
+            </span>
+          </label>
+        </div>
+        <label class="casilla">
+          <input type="checkbox" name="transparente">
+          <span>Fondo transparente</span>
+        </label>
+        <label class="campo">
+          <span>Tamaño de descarga: <output id="valor-tam">1024</output> px</span>
+          <input type="range" name="tam" min="128" max="2048" step="64" value="1024">
+        </label>
+        <label class="campo">
+          <span>Margen: <output id="valor-margen">4</output> módulos</span>
+          <input type="range" name="margen" min="0" max="10" step="1" value="4">
+        </label>
+        <label class="campo">
+          <span>Corrección de errores</span>
+          <select name="nivel">
+            <option value="L">Baja (7%): código más simple</option>
+            <option value="M" selected>Media (15%): recomendada</option>
+            <option value="Q">Alta (25%)</option>
+            <option value="H">Máxima (30%): aguanta mejor manchas o roturas</option>
+          </select>
+        </label>
+      </form>
+    </section>
+
+    <section class="panel panel-vista" aria-labelledby="titulo-vista">
+      <h2 id="titulo-vista" class="titulo-panel">3. Tu código</h2>
+      <div class="vista" id="vista">
+        <canvas id="lienzo" width="1024" height="1024" role="img" aria-label="Vista previa del código QR"></canvas>
+        <p class="vacio" id="vacio" hidden>Completá los datos para ver tu código.</p>
+      </div>
+      <p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
+      <div class="acciones">
+        <button type="button" class="boton" id="bajar-png">Descargar PNG</button>
+        <button type="button" class="boton secundario" id="bajar-svg">Descargar SVG</button>
+      </div>
+      <p class="ayuda">PNG sirve para compartir y para la web. SVG es vectorial: ideal para imprimir en cualquier tamaño.</p>
+      <details class="detalle">
+        <summary>Ver el contenido del código</summary>
+        <pre id="contenido"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Los códigos se generan en tu navegador. No guardamos ni enviamos tus datos.</p>
+      <p class="chico">«QR Code» es una marca registrada de DENSO WAVE INCORPORATED.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/qr-core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
